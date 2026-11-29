@@ -20,8 +20,8 @@ const LINK_ERROR_NOTICE: Notice = {
   text: "That link is invalid or has expired. Open it in the same browser you requested it from, or request a new one.",
 };
 
-export function LoginForm({ linkError }: { linkError: boolean }) {
-  const [mode, setMode] = useState<Mode>("sign-in");
+export function LoginForm({ linkError, initialMode }: { linkError: boolean; initialMode: Mode }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [notice, setNotice] = useState<Notice | null>(linkError ? LINK_ERROR_NOTICE : null);
   const [loading, setLoading] = useState(false);
   const [confirmationSentTo, setConfirmationSentTo] = useState<string | null>(null);

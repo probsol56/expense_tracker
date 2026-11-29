@@ -142,7 +142,7 @@ export const newPasswordSchema = z
 
 export const deleteAccountSchema = z.object({
   confirmation: z.literal(DELETE_ACCOUNT_CONFIRMATION, {
-    errorMap: () => ({ message: `Type ${DELETE_ACCOUNT_CONFIRMATION} to confirm.` }),
+    error: `Type ${DELETE_ACCOUNT_CONFIRMATION} to confirm.`,
   }),
 });
 

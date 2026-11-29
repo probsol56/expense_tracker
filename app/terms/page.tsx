@@ -52,8 +52,8 @@ export default function TermsPage() {
 
       <LegalSection title="Shared workspaces">
         <p>
-          When you invite someone into a workspace, they can see and change its records. The workspace owner decides who
-          is a member. We aren&apos;t responsible for what members do with access you or the owner granted.
+          If a workspace has other members, they can see and change its records. The workspace owner decides who is a
+          member. We aren&apos;t responsible for what members do with access the owner granted.
         </p>
       </LegalSection>
 

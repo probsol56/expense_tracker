@@ -32,10 +32,13 @@ select throws_ok(
   'This account has 1 transaction. Delete or reassign its transactions before deleting this account.',
   'an account with transactions cannot be deleted'
 );
+-- A data-modifying WITH must be at the top level of the statement, so the
+-- delete wraps the assertion rather than sitting inside it.
+with deleted as (
+  delete from public.accounts where id = 'eeeeeeee-2222-0000-0000-000000000001' returning 1
+)
 select is(
-  (with deleted as (
-    delete from public.accounts where id = 'eeeeeeee-2222-0000-0000-000000000001' returning 1
-  ) select count(*)::int from deleted),
+  (select count(*)::int from deleted),
   0,
   'RLS also blocks direct deletion of an account with transactions'
 );

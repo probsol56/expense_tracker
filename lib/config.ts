@@ -10,9 +10,14 @@ const envSchema = z.object({
   NEXT_PUBLIC_SENTRY_DSN: z.string().url().optional(),
   // Aqlyn Folio report server; the browser loads its viewer.js from here.
   NEXT_PUBLIC_FOLIO_REPORTS_URL: z.string().url().optional(),
+  // Shown on the privacy and terms pages as the way to reach the operator.
+  NEXT_PUBLIC_CONTACT_EMAIL: z.string().email().optional(),
 }).refine(
   (env) => process.env.NODE_ENV !== "production" || env.NEXT_PUBLIC_SITE_URL !== undefined,
   { path: ["NEXT_PUBLIC_SITE_URL"], message: "required in production" },
+).refine(
+  (env) => process.env.NODE_ENV !== "production" || env.NEXT_PUBLIC_CONTACT_EMAIL !== undefined,
+  { path: ["NEXT_PUBLIC_CONTACT_EMAIL"], message: "required in production" },
 );
 
 function loadConfig() {
@@ -24,6 +29,7 @@ function loadConfig() {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN || undefined,
     NEXT_PUBLIC_FOLIO_REPORTS_URL: process.env.NEXT_PUBLIC_FOLIO_REPORTS_URL || undefined,
+    NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
   });
   if (!parsed.success) {
     throw new Error(`Invalid environment configuration:\n${parsed.error.issues.map((issue) => `- ${issue.path.join(".")}: ${issue.message}`).join("\n")}`);
@@ -37,6 +43,8 @@ function loadConfig() {
     sentryDsn: env.NEXT_PUBLIC_SENTRY_DSN,
     // No trailing slash, so callers can append "/api/...".
     folioReportsUrl: env.NEXT_PUBLIC_FOLIO_REPORTS_URL?.replace(/\/+$/, ""),
+    // Dev-only fallback; production refuses to boot without a real address.
+    contactEmail: env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@example.com",
     isProduction: process.env.NODE_ENV === "production",
   });
 }

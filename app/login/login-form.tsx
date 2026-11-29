@@ -6,6 +6,7 @@ import { ArrowRight, Lock, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { config } from "@/lib/config";
 import { AUTH_ROUTES, authCallbackUrl } from "@/lib/auth-routes";
+import { LEGAL_ROUTES } from "@/lib/legal";
 import { PASSWORD_MIN_LENGTH } from "@/lib/validations";
 import { Button } from "@/components/ui";
 import { AuthCard, AuthField, AuthMessage, authButtonClass, authLinkClass } from "@/components/auth-card";
@@ -145,7 +146,15 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
       </form>
 
       <p className="mt-6 border-t border-ledger-rule pt-4 text-xs text-ledger-muted dark:border-ledger-rule-dark dark:text-ledger-muted-dark">
-        By continuing, you agree to our Terms of Service & Privacy Policy.
+        By continuing, you agree to our{" "}
+        <Link href={LEGAL_ROUTES.terms} className={authLinkClass}>
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href={LEGAL_ROUTES.privacy} className={authLinkClass}>
+          Privacy Policy
+        </Link>
+        .
       </p>
     </AuthCard>
   );

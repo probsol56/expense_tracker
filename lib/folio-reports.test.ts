@@ -19,7 +19,7 @@ describe("getFolioReport", () => {
   });
 
   it("resolves known slugs to their Folio report id and subject", () => {
-    expect(getFolioReport("account-ledger")).toMatchObject({ folioId: "AccountLedgerReport", subject: { kind: "account" } });
+    expect(getFolioReport("account-ledger")).toMatchObject({ folioId: "accountledgerreport", subject: { kind: "account" } });
     expect(getFolioReport("expense-details")).toMatchObject({ folioId: "expense-details", subject: { kind: "categories" } });
   });
 

@@ -8,18 +8,18 @@ insert into auth.users (id, email) values
 
 insert into public.workspaces (id, name, owner_id) values
   ('aaaaaaaa-1111-0000-0000-000000000001', 'A', 'aaaaaaaa-0000-0000-0000-000000000001'),
-  ('bbbbbbbb-1111-0000-0000-0000-000000000001', 'B', 'bbbbbbbb-0000-0000-0000-000000000001');
+  ('bbbbbbbb-1111-0000-0000-000000000001', 'B', 'bbbbbbbb-0000-0000-0000-000000000001');
 
 insert into public.accounts (id, workspace_id, name, starting_balance) values
-  ('aaaaaaaa-2222-0000-0000-000000000001', 'aaaaaaaa-1111-0000-0000-0000-000000000001', 'A1', 100),
-  ('aaaaaaaa-2222-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-0000-000000000001', 'A2', 200),
-  ('bbbbbbbb-2222-0000-0000-000000000001', 'bbbbbbbb-1111-0000-0000-0000-000000000001', 'B1', 5000);
+  ('aaaaaaaa-2222-0000-0000-000000000001', 'aaaaaaaa-1111-0000-0000-000000000001', 'A1', 100),
+  ('aaaaaaaa-2222-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-000000000001', 'A2', 200),
+  ('bbbbbbbb-2222-0000-0000-000000000001', 'bbbbbbbb-1111-0000-0000-000000000001', 'B1', 5000);
 
 insert into public.transactions (id, workspace_id, user_id, account_id, amount, date, created_at) values
-  ('aaaaaaaa-5555-0000-0000-000000000001', 'aaaaaaaa-1111-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-000000000001', -20, '2026-09-01', '2026-09-01 10:00:00+00'),
-  ('aaaaaaaa-5555-0000-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-0000-000000000001', 50, '2026-09-10', '2026-09-10 10:00:00+00'),
-  ('aaaaaaaa-5555-0000-0000-0000-000000000003', 'aaaaaaaa-1111-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-0000-000000000002', -10, '2026-09-11', '2026-09-11 10:00:00+00'),
-  ('bbbbbbbb-5555-0000-0000-000000000001', 'bbbbbbbb-1111-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001', 'bbbbbbbb-2222-0000-0000-000000000001', 500, '2026-09-01', '2026-09-01 10:00:00+00');
+  ('aaaaaaaa-5555-0000-0000-000000000001', 'aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-000000000001', -20, '2026-09-01', '2026-09-01 10:00:00+00'),
+  ('aaaaaaaa-5555-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-000000000001', 50, '2026-09-10', '2026-09-10 10:00:00+00'),
+  ('aaaaaaaa-5555-0000-0000-000000000003', 'aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-000000000002', -10, '2026-09-11', '2026-09-11 10:00:00+00'),
+  ('bbbbbbbb-5555-0000-0000-000000000001', 'bbbbbbbb-1111-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001', 'bbbbbbbb-2222-0000-0000-000000000001', 500, '2026-09-01', '2026-09-01 10:00:00+00');
 
 insert into public.transactions (id, workspace_id, user_id, account_id, amount, date, created_at) values
   ('aaaaaaaa-5555-0000-0000-000000000004', 'aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-2222-0000-0000-000000000001', -5, '2026-09-30', '2026-09-30 10:00:00+00');
@@ -29,14 +29,14 @@ set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","r
 
 select is(
   (select opening_balance from public.transaction_opening_balance(
-    'aaaaaaaa-1111-0000-0000-0000-000000000001',
+    'aaaaaaaa-1111-0000-0000-000000000001',
     'aaaaaaaa-2222-0000-0000-000000000001',
     '2026-09-10'
   )),
   80::numeric, 'opening balance includes the account start and transactions before the period');
 select is(
   (select opening_balance from public.transaction_opening_balance(
-    'aaaaaaaa-1111-0000-0000-0000-000000000001', null, '2026-09-10'
+    'aaaaaaaa-1111-0000-0000-000000000001', null, '2026-09-10'
   )),
   280::numeric, 'all-account opening balance aggregates workspace accounts and prior transactions');
 select is(
@@ -55,7 +55,7 @@ select is(
   130::numeric, 'running balance includes prior entries and excludes later entries in the report range');
 select is(
   (select running_balance from public.transaction_running_balances(
-    'aaaaaaaa-1111-0000-0000-0000-000000000001',
+    'aaaaaaaa-1111-0000-0000-000000000001',
     null,
     array['aaaaaaaa-5555-0000-0000-000000000003'::uuid]
   ) where transaction_id = 'aaaaaaaa-5555-0000-0000-000000000003'),

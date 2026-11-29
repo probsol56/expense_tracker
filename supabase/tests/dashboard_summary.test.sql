@@ -16,7 +16,7 @@ insert into public.accounts (id, workspace_id, name, starting_balance) values
 
 insert into public.categories (id, workspace_id, type, name) values
   ('aaaaaaaa-3333-0000-0000-000000000001', 'aaaaaaaa-1111-0000-0000-000000000001', 'expense', 'Food'),
-  ('aaaaaaaa-3333-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-000000000001', 'income', 'Salary'),
+  ('aaaaaaaa-3333-0000-0000-000000000002', 'aaaaaaaa-1111-0000-0000-000000000001', 'income', 'Wages'),
   ('aaaaaaaa-3333-0000-0000-000000000003', 'aaaaaaaa-1111-0000-0000-000000000001', 'loan', 'Loan'),
   ('aaaaaaaa-3333-0000-0000-000000000004', 'aaaaaaaa-1111-0000-0000-000000000001', 'expense', 'Transfer');
 

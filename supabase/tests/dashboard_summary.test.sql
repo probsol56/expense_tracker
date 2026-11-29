@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(11);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'a@test.local'),
@@ -91,7 +91,10 @@ select is(
 
 select is(
   (select outstanding_loan_balance from public.dashboard_summary('aaaaaaaa-1111-0000-0000-000000000001', '2026-09-01', '2026-10-01')),
-  0::numeric, 'an empty loan table sums to zero rather than null');
+  1000::numeric, 'outstanding loan balance sums the workspace''s loans');
+select is(
+  (select outstanding_loan_balance from public.dashboard_summary('bbbbbbbb-1111-0000-0000-000000000001', '2026-09-01', '2026-10-01')),
+  0::numeric, 'no visible loans sums to zero rather than null');
 
 set local role anon;
 select throws_ok(

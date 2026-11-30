@@ -31,7 +31,7 @@ export interface FolioReportDefinition {
  */
 export const FOLIO_REPORTS = {
   "account-ledger": {
-    folioId: "accountledgerreport",
+    folioId: "AccountLedgerReport",
     title: "Account ledger",
     description:
       "Every transaction in one account for a date range. Choose the filters, then open the report in a new window to print or export it.",

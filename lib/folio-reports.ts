@@ -7,12 +7,12 @@ type CategoryType = "expense" | "income";
 /** What a report is filtered by, besides the date range every report takes. */
 export type ReportSubject =
   | {
-      kind: "categories";
-      /** Which categories the picker offers and "all categories" expands to. */
-      categoryTypes: readonly CategoryType[];
-      /** How the form and errors name a category, e.g. "expense category". */
-      noun: string;
-    }
+    kind: "categories";
+    /** Which categories the picker offers and "all categories" expands to. */
+    categoryTypes: readonly CategoryType[];
+    /** How the form and errors name a category, e.g. "expense category". */
+    noun: string;
+  }
   | { kind: "account" };
 
 export interface FolioReportDefinition {
@@ -38,7 +38,7 @@ export const FOLIO_REPORTS = {
     subject: { kind: "account" },
   },
   "expense-details": {
-    folioId: "expense-details",
+    folioId: "ExpenseDetails",
     title: "Expense details",
     description:
       "Expenses by category for a date range. Choose the filters, then open the report in a new window to print or export it.",
